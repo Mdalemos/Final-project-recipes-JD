@@ -1,0 +1,28 @@
+﻿body {
+    margin: 0;
+    padding: 0;
+    height: 100vh; /* Garantindo que o body ocupe toda a altura da tela */
+  
+    justify-content: center; /* Centralizando horizontalmente */
+    align-items: center; /* Centralizando verticalmente */
+    font-family: Arial, sans-serif; /* Definindo uma fonte */
+}
+
+/* Centralizando o conteúdo da tabela, se necessário */
+table {
+    border-collapse: collapse;
+    width: 50%; /* Ajuste o tamanho conforme necessário */
+    text-align: center; /* Alinha o conteúdo da tabela ao centro */
+}
+
+/* Estilo para as células da tabela */
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+.center-content {
+    display: block; /* Garante que o elemento seja um bloco */
+    margin-left: auto; /* Centraliza horizontalmente */
+    margin-right: auto; /* Centraliza horizontalmente */
+}

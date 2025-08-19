@@ -1,0 +1,21 @@
+﻿@page
+@model Final_project_recipes_JD.Pages.MenuModel
+@{
+    Layout = "_Layout";
+}
+<head>
+    
+        <link rel="stylesheet" href="~/css/usermenu.css" asp-append-version="true" />
+    
+</head>
+<div class="menu-wrapper">
+    <h2>Menu</h2>
+
+    <a href="@Url.Page("/RecipeCard")" class="menu-box tone1"> Recipes</a>
+    <a href="@Url.Page("/adm")" class="menu-box tone2">Administrator area</a>
+    <a href="@Url.Page("/AddRecipe")" class="menu-box tone3">Add a new recipe</a>
+    <a href="@Url.Page("/Favorites")" class="menu-box tone4">Manage favorite recipes</a>
+    <a href="@Url.Page("/PersonalArea")" class="menu-box tone5">Change Personal Information</a>
+    <a href="@Url.Page("/sendrecipe")" class="menu-box tone5">Your created recipes</a>
+    <a href="@Url.Page("/Login")" class="menu-box tone5">Log out</a>
+</div>

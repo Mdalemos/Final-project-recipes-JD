@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Final_project_recipes_JD</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="wwwroot\Images\hot philadelfia salmon.webp" />
+    <Content Remove="wwwroot\Images\maki.jpg" />
+    <Content Remove="wwwroot\Images\nigiri octupus.png" />
+    <Content Remove="wwwroot\Images\nigiri white fish.jpg" />
+    <Content Remove="wwwroot\Images\nigiri.webp" />
+    <Content Remove="wwwroot\Images\octopus-nigiri.png" />
+    <Content Remove="wwwroot\Images\sushi logo.png" />
+    <Content Remove="wwwroot\Images\uramaki shrimp.jpg" />
+    <Content Remove="wwwroot\Images\uramaki tuna.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="wwwroot\css\StyleSheet2.css" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Models\Models.csproj" />
+    <ProjectReference Include="..\Repository\Repository.csproj" />
+    <ProjectReference Include="..\Services\Services.csproj" />
+  </ItemGroup>
+
+</Project>

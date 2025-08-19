@@ -1,0 +1,66 @@
+﻿@page
+@model Final_project_recipes_JD.Pages.admsettings.AdmAddIngredientModel
+@{
+    Layout = "_Layout";
+}
+}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AddIngredient</title>
+    <link rel="stylesheet" href="~/css/Cat.Dif.Ing.css" asp-append-version="true" />
+</head>
+<body>
+    
+
+    <div class="login-container">
+        <form method="post">
+            <label for="Title">Which ingredient would you like to add?</label>
+            <input type="text" id="Title" name="Title" required><br>
+            <button type="submit">submit</button>
+        </form>
+
+       
+
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-danger">@Model.ErrorMessage</div>
+            <a href="/adm" class="btn btn-primary">Back to Main Menu</a>
+        }
+
+        @if (Model.SuccessMessage != null)
+        {
+            <div class="alert alert-success" role="alert">
+                @Model.SuccessMessage
+            </div>
+            <a href="/adm" class="btn btn-primary">Back to Main Menu</a>
+        }
+
+
+      @*   @if (Model.MensagemSucesso != null)
+        {
+            <div class="alert alert-success" role="alert">
+                @Model.MensagemSucesso
+            </div>
+            <a href="/adm" class="btn btn-primary">Back to adm Menu</a>
+        } *@
+
+   
+
+</body>
+
+<footer>
+    <a href="/adm" style="
+    background-color: red;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 5px;
+">
+        ⬅ Back to adm settings
+    </a>
+
+</footer>
+</html>

@@ -1,0 +1,38 @@
+﻿@page
+@model Final_project_recipes_JD.Pages.admModel
+@{
+    Layout = "_Layout";
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/admsettings.css" asp-append-version="true" />
+</head>
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-danger text-center">@Model.Message</div>
+}
+
+@if (Model.Isadm == true)
+{
+    <div class="admin-wrapper">
+        <h2>administrator settings:</h2>
+
+        <a href="/admsettings/UserManagement" class="menu-box tone1">Manage Users (Lock/Unlock)</a>
+        <a href="/admsettings/ApproveRecipes" class="menu-box tone2">Approve Pending Recipes</a>
+        <a href="/admsettings/AddIngredient" class="menu-box tone3">Add New Ingredient</a>
+        <a href="/admsettings/AddCategory" class="menu-box tone4">Add New Category</a>
+        <a href="/admsettings/AddDifficultyLevel" class="menu-box tone5">Add Difficulty Level</a>
+        <a href="/Menu" class="menu-box tone5">Main Menu</a>
+    </div>
+}
+else
+{
+    
+        <a asp-page="/Menu"
+           class="btn-back"
+           style="display: inline-block; padding: 8px 16px; background-color: darkred; color: white; text-decoration: none; border-radius: 4px;">
+            Back to menu
+        </a>
+
+    
+}

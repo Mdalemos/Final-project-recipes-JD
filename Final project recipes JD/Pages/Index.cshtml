@@ -1,0 +1,79 @@
+﻿@page
+@model IndexModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Home page";
+}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sushi Time! - </title>
+
+   
+    <link rel="stylesheet" href="~/css/home.css" />
+</head>
+<body>
+        <h1>🍣 Welcome to Sushi Time!</h1>
+ 
+    <div id="sushi-banner" class="intro"  style="margin-top: 10px;  ">
+        <img id="random-sushi" src="" alt="Imagem de sushi" style="max-width: 90%; border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.2);" />
+    </div>
+
+    <div class="intro">
+        <h2>Discover the flavor of Japan without leaving home</h2>
+        <p>
+            Delicious recipes, simple step-by-step instructions, and special tips for preparing makis, nigiris, temakis, and more! 🍱<br>
+            Ideal for those who love sushi or want to learn from scratch.
+        </p>
+
+        <div class="btn-group">
+            <button class="btn-recipes" onclick="window.location.href='@Url.Page("/RecipeCard")'">🍽️ See recipes</button>
+            @if (HttpContext.Session.GetInt32("UserID")== null)
+            {
+                <a class="btn-login" href="/Login">🔐 Login</a>
+            }
+
+            @* <a class="btn-login" href="/Login">🔐 Login</a> *@
+            <a class="btn-register" href="/Register">📝 Register</a>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 Sushi Time! All rights reserved.
+    </footer>
+
+</body>
+<script>
+    const imagePaths = [
+        '/Images/sushihome1.jpg',
+        '/Images/sushihome2.jpg',
+        '/Images/sushihome3.jpg',
+        '/Images/sushihome4.jpg',
+        '/Images/sushihome5.jpg',
+        '/Images/sushihome6.jpg',
+        '/Images/sushihome7.jpg',
+        '/Images/sushihome8.jpg',
+        '/Images/sushihome9.jpg',
+    ];
+
+    const randomSushiImg = document.getElementById('random-sushi');
+    let currentIndex = 0;
+
+    
+    function changeImage() {
+        randomSushiImg.src = imagePaths[currentIndex];
+        currentIndex = (currentIndex + 1) % imagePaths.length; 
+    }
+
+
+    changeImage();
+
+   
+    setInterval(changeImage, 3000);
+</script>
+
+</html>
+

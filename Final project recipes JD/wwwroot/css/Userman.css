@@ -1,0 +1,112 @@
+﻿
+.section-header {
+    background-color: #8B0000; 
+    color: white;
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-size: 22px;
+    margin-bottom: 24px;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+
+.user-list-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    overflow-wrap: break-word;
+    background-color: #fafafa;
+    border-radius: 10px;
+}
+
+
+thead {
+    background-color: #f3f3f3;
+}
+
+th, td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    color: #333;
+    font-size: 15px;
+}
+
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+
+td.status-active {
+    color: #2e7d32; 
+    font-weight: 600;
+}
+
+td.status-blocked {
+    color: #c62828;
+    font-weight: 600;
+}
+
+/* Botões */
+/*button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: #fff;
+    min-width: 100px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    opacity: 1 !important;*/ /* GARANTE que nunca fique transparente */
+/*}*/
+
+    /* Botão desbloquear */
+    /*button.approve {
+        background-color: #28a745;*/ /* verde forte */
+    /*}
+
+        button.approve:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }*/
+
+    /* Botão bloquear */
+    /*button.block {
+        background-color: #dc3545;*/ /* vermelho forte */
+    /*}
+
+        button.block:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }*/
+
+h1 {
+    background-color: #8B0000; 
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 32px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}

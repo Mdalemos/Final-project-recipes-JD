@@ -1,0 +1,32 @@
+﻿@page
+@model Final_project_recipes_JD.Pages.PersonalAreaModel
+@{
+}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <!-- Link para o arquivo CSS externo -->
+    <link rel="stylesheet" href="css/stylesheet.css">
+</head>
+<body>
+    <div class="login-container">
+    <form method="post" class="form-container">
+
+    <label for=" UserLogin" > Username: </label>
+    <input asp-for="UserLogin" type="text"  id="UserLogin" name="UserLogin" required />
+
+
+
+    <label for=" Password"> Password: </label>
+    <input asp-for="Password" type="password" id=" Password" name="Password" required />
+
+
+    <button id="btnSubmit"  type="submit">Sign in</button>
+</form>
+    </div>
+</body>
+</html>

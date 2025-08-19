@@ -1,0 +1,183 @@
+﻿@page
+@model Final_project_recipes_JD.Pages.RecipesModel
+@{
+    Layout = "_Layout";
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>@(Model.Recipe != null ? Model.Recipe.Title : "Recipe")</title>
+    <link rel="stylesheet" href="~/css/Recipes.css" asp-append-version="true" />
+</head>
+
+<body>
+    @if (Model.Recipe != null)
+    {
+        <div class="title-box">
+            <h1>@Model.Recipe.Title</h1>
+        </div>
+
+        <div class="recipe-photomain">
+            
+            @if (!string.IsNullOrEmpty(Model.Recipe.ImageFileName))
+            {
+                <img src="@Url.Content("~/Images/" + @Model.Recipe.Title + ".jpg")" alt="@Model.Recipe.Title" class="recipe-photomain" />
+        
+            }
+            else
+            {
+                <div class="recipe-photo" style="width: 300px; height: 200px; background-color: #eee; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                    <em>Imagem not avaiable</em>
+                </div>
+            }
+
+            <div class="favorite-box">
+                @if (Model.IsFavorited)
+                {
+                    <form method="post" asp-page="/Recipes" asp-page-handler="RemoveFavorite">
+                        <input type="hidden" name="RecipeID" value="@Model.RecipeID" />
+                        <button type="submit" class="favorite-remove-btn">
+                            <i class="fas fa-heart"></i> Remove from favorites
+                        </button>
+
+                    </form>
+                }
+                else
+                {
+                    <form method="post" asp-page="/Recipes" asp-page-handler="AddFavorite">
+                        <input type="hidden" name="RecipeID" value="@Model.RecipeID" />
+                        <button type="submit" class="favorite-remove-btn">
+                            <i class="fas fa-heart"></i> Add to favoritos
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <strong>Category:</strong><br /> @Model.Recipe.Description
+            </div>
+            <div class="info-card">
+                <strong>Preparation Time:</strong><br /> @Model.Recipe.PreparationTime.ToString(@"hh\:mm")
+            </div>
+            <div class="info-card">
+                <strong>Difficulty:</strong><br /> @Model.Recipe.Levels
+            </div>
+            <div class="info-card">
+                <strong>Average Rating:</strong><br /> @Model.AverageRating.ToString("0.0") star(s)
+            </div>
+            <div class="info-card">
+                <strong>Serves:</strong><br />  1 person
+            </div>
+        </div>
+
+        <div class="section-box">
+            <h2>Ingredients</h2>
+        </div>
+
+        <ul>
+            @foreach (var Recipeingredients in Model.Recipeingredients)
+            {
+                <li>@Recipeingredients.Title - @Recipeingredients.Quantity @Recipeingredients.UnitDescription</li>
+            }
+        </ul>
+
+        <div class="section-box">
+            <h2>Preparation Method</h2>
+        </div>
+        <div class="method-box">
+            <p>@Model.Recipe.PreparationMethod</p>
+        </div>
+      
+
+     <br />
+     <br />
+     <br />
+     <br />
+
+        
+
+        <div class="comments-section">
+            @if (!string.IsNullOrEmpty(Model.MensagemErro))
+            {
+                <div style="color:red; margin-top: 10px;">@Model.MensagemErro</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.MensagemSucesso))
+            {
+                <div style="color:green; margin-top: 10px;">@Model.MensagemSucesso</div>
+            }
+
+
+
+            <div class="rating-box">
+                <form method="post" asp-page-handler="AddRating" class="rating-form">
+                    <input type="hidden" asp-for="RecipeID" />
+
+                    <label for="Classification">Classification:</label>
+
+                    <select asp-for="Classification" class="rating-select" name="Classification">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <option value="@i" selected="@(Model.Classification == i ? "selected" : null)">
+                                @i star(s)
+                            </option>
+                        }
+                    </select>
+
+                    <button type="submit" class="rate-btn">
+                        <i class="fas fa-star"></i> Rate
+                    </button>
+                </form>
+            </div>
+
+
+            <div class="comments-section">
+                <h3>Comments:</h3>
+                @if (Model.listcomments.Any())
+                {
+                    <ul class="comments-list">
+                        @foreach (var comentario in Model.listcomments)
+                        {
+                            <li class="comments-list">
+                           <strong>@comentario.UserLogin</strong>: @comentario.DescriptionC</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="comments-list">This post has no comments yet.</p>
+                }
+            </div>
+            <div class="comment-box">
+                <form method="post" asp-page-handler="AddComment">
+                    <input type="hidden" name="RecipeID" value="@Model.Recipe.RecipeID" />
+                    <textarea asp-for="DescriptionC" placeholder="Write a comment..." required></textarea>
+                    <button type="submit" style="margin-top: 10px; padding: 8px 16px; font-size: 14px; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 4px;">
+                        Submit Comment
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <a asp-page="/RecipeCard" class="btn-back" style="display: inline-block; padding: 8px 16px; background-color: #6c757d; color: white; text-decoration: none; border-radius: 4px; margin-top: 30px;">
+            Go to the recipes home page
+        </a>
+    }
+    else
+    {
+        <p><em>Error loading recipe.</em></p>
+    }
+</body>
+
+
+</html>
+
+
+                
+
+         

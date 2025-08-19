@@ -1,0 +1,54 @@
+﻿@page
+@model Final_project_recipes_JD.Pages.admsettings.UserManagementModel
+@{
+    Layout = "_Layout";
+}
+<head>
+    <link rel="stylesheet" href="~/css/Userman.css" asp-append-version="true" />
+</head>
+<body>
+<h1>Users List:</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model.Users)
+        {
+            <tr>
+                <td>@user.FirstName</td>
+                <td>@user.Email</td>
+                <td>@(user.activeaccount ? "Active" : "Blocked")</td>
+                <td>
+                <form method="post" asp-page-handler="ToggleStatus">
+                    <input type="hidden" name="userId" value="@user.UserID" />
+                    <button type="submit">
+                            @(user.activeaccount ? "Block" : "Unlock")
+                    </button>
+                </form>
+            
+            
+            </tr>
+        }
+      
+    </tbody>
+</table>
+</body>
+<footer>
+    <a href="/adm" style="
+    background-color: red;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 5px;
+">
+        ⬅ Back to adm settings
+    </a>
+
+</footer>

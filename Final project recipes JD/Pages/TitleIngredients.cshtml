@@ -1,0 +1,65 @@
+﻿@page
+@model Final_project_recipes_JD.Pages.TitleIngredientsModel
+@{
+    Layout = "_Layout";
+}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AddIngredient</title>
+        <link rel="stylesheet" href="~/css/Titleingredient.css" asp-append-version="true" />
+
+</head>
+<body>
+  @*   @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    } *@
+    @* selecionar o ingrediente *@
+
+
+    <form method="post" asp-page-handler="TitleIngredients">
+        <div class="login-container">
+            <label asp-for="Title">Which ingredient would you like to add?</label>
+            <select asp-for="Title" class="form-label">
+                <option value="">Select an ingredient</option>
+                @foreach (var ingredient in Model.Ingredient)
+                {
+                    <option value="@ingredient.Title">@ingredient.Title</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-sm btn-dark mt-2">Add Ingredient</button>
+        </div>
+    </form>
+
+   
+      
+      <br />
+    <h3>ingredients added to this recipe:</h3>
+
+    @if (Model.RecipeIngredientsList != null && Model.RecipeIngredientsList.Any())
+    {
+        <ul>
+            @foreach (var item in Model.RecipeIngredientsList)
+            {
+                <li>@item.Quantity @item.UnitDescription de @item.Title</li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p>No ingredients added yet.</p>
+    }
+
+
+    <a href="/sendrecipe?success=true" class="btn btn-secondary">Finish Recipe</a>
+
+    <button type="button" onclick="window.location.href='/Menu';" class="btn btn-secondary">Back to Menu</button>
+
+
+</body>
+</html>

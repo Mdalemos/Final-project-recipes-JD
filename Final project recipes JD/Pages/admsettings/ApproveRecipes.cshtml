@@ -1,0 +1,66 @@
+﻿@page
+@model Final_project_recipes_JD.Pages.admsettings.ApproveRecipesModel
+
+@{
+    Layout = "_Layout";
+}
+<h2>Recipe List:</h2>
+<head>
+    <link rel="stylesheet" href="~/css/ApproveRec.UserMan.css" asp-append-version="true" />
+</head>
+<body>
+<table class="recipe-table">
+    <thead>
+        <tr>
+            <th class="col-title">Title</th>
+            <th class="col-userid">UserID</th>
+            <th class="col-description">Description</th>
+            <th class="col-levels">Levels</th>
+            <th class="col-time">Preparation Time</th>
+            <th class="col-status">Status</th>
+            <th class="col-action">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+            @foreach (var recipe in Model.Recipes)
+            {
+                <div class="recipe-card">
+                    <h3>@recipe.Title</h3>
+                    <p><strong>Category:</strong> @recipe.Description</p> 
+                    <p><strong>Dificulty:</strong> @recipe.Levels</p>
+                    <p><strong>Preparation Time:</strong> @recipe.PreparationTime.ToString(@"hh\:mm")</p>
+                    <p><strong>Preparation Method:</strong> @recipe.PreparationMethod</p>
+                    <p><strong>Status:</strong> @(recipe.Approved ? "Actived" : "Not actived")</p>
+
+                    <h4>Ingredients:</h4>
+                    <ul>
+                        @foreach (var ing in recipe.Recipeingredients)
+                        {
+                            <li>@ing.Quantity @ing.UnitDescription de @ing.Title</li>
+                        }
+                    </ul>
+                    <form method="post" asp-page-handler="ToggleRecipeStatus">
+                        <input type="hidden" name="RecipeID" value="@recipe.RecipeID" />
+                        <button type="submit" class="btn btn-primary">
+                            @(recipe.Approved ? "disapprove" : "approve")
+                        </button>
+                    </form>
+                </div>
+            }
+
+    </tbody>
+</table>
+</body>
+<footer>
+    <a href="/adm" style="
+    background-color: red;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 5px;
+">
+        ⬅ Back to adm settings
+    </a>
+
+</footer>
+

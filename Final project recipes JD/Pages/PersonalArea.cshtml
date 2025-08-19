@@ -1,0 +1,58 @@
+﻿@page
+@model Final_project_recipes_JD.Pages.PersonalAreaModel
+@{
+    Layout = "_Layout";
+    
+}
+<head>
+     <link rel="stylesheet" href="~/css/PersonalArea.css" asp-append-version="true" />
+</head>
+<body>
+
+
+<h1>Change personal details: </h1>
+
+@if (!string.IsNullOrEmpty(Model.Mensagem))
+{
+    var corFundo = Model.MensagemTipo == "erro" ? "#f8d7da" : "#d4edda";
+    var corTexto = Model.MensagemTipo == "erro" ? "#721c24" : "#155724";
+    <div class="alert-message" style="background-color:@corFundo; color:@corTexto;">
+        @Model.Mensagem
+    </div>
+}
+
+<form method="post">
+    <input type="hidden" asp-for="UserID" />
+    <div>
+        <label>FirstName</label>
+        <input asp-for="FirstName" required />
+    </div>
+    <div>
+        <label>LastName</label>
+        <input asp-for="LastName" required />
+    </div>
+    <div>
+        <label>UserLogin</label>
+        <input asp-for="UserLogin" required />
+    </div>
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" type="email" required />
+    </div>
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" type="password" required />
+    </div>
+    <button type="submit">Save Changes</button>
+</form>
+</body>
+
+<footer>
+
+
+<a asp-page="/Menu"
+   class="btn-back"
+   style="display: inline-block; padding: 8px 16px; background-color: darkred; color: white; text-decoration: none; border-radius: 4px;">
+    Back to menu
+</a>
+</footer>

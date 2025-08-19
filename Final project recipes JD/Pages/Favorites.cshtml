@@ -1,0 +1,46 @@
+﻿@page
+@model Final_project_recipes_JD.Pages.FavoritesModel
+@{
+    Layout = "_Layout";
+}
+<head>
+    <link rel="stylesheet" href="~/css/managefav.css" asp-append-version="true" />
+</head>
+<body>
+@if (Model.favoriteList != null && Model.favoriteList.Count > 0)
+{
+    <div class="card-container">
+        @foreach (var favorite in Model.favoriteList)
+        {
+            <div class="card">
+                <h3>@favorite.Title</h3>
+                <a href="/Recipes?RecipeID=@favorite.RecipeID" class="btn">See recipe</a>
+
+                <div class="favorite-box">
+                    <form method="post"  asp-page-handler="RemoveFavorite">
+                        <input type="hidden" name="RecipeID" value="@favorite.RecipeID" />
+                        <button type="submit" class="favorite-remove-btn">
+                            <i class="fas fa-heart"></i> Remove from favorites
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+        }
+
+    </div>
+}
+else
+{
+    <p>You don't have any favorite recipes yet.</p>
+}
+</body>
+<footer>
+    <a asp-page="/Menu"
+       class="btn-back"
+       style="display: inline-block; padding: 8px 16px; background-color: darkred; color: white; text-decoration: none; border-radius: 4px;">
+        Back to menu
+    </a>
+
+</footer>

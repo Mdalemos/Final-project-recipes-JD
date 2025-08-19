@@ -1,0 +1,36 @@
+﻿@page
+@model Final_project_recipes_JD.Pages.RecipeCardModel
+@{
+    Layout = "_Layout";
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/recipecard.css" asp-append-version="true" />
+</head>
+<body>
+<div class="card-container">
+    @foreach (var recipe in Model.TitleRecipes)
+    {
+        <a href="/Recipes?RecipeID=@recipe.RecipeID" class="card-link">
+            <div class="recipe-card">
+                <!-- Imagem futura -->
+                    <div class="card-image">
+                        <img src="@Url.Content("~/Images/" + recipe.Title + ".jpg")" alt="@recipe.Title" class="recipe-img" />
+
+                    </div>
+                <div class="card-content">
+                    <h3>@recipe.Title</h3>
+                </div>
+            </div>
+        </a>
+    }
+</div>
+</body>
+<footer>
+    <a asp-page="/Index"
+       class="btn-back"
+       style="display: inline-block; padding: 8px 16px; background-color: darkred; color: white; text-decoration: none; border-radius: 4px;">
+        Back to main page
+    </a>
+
+</footer>

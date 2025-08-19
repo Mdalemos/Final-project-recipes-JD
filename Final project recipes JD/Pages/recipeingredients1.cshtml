@@ -1,0 +1,38 @@
+﻿@page
+@model Final_project_recipes_JD.Pages.recipeingredientsModel1
+@{
+    Layout = "_Layout";
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/Recipeingredients.css" asp-append-version="true" />
+
+</head>
+
+<form method="post" asp-page-handler="recipeingredients1">
+    <label asp-for="UnitID">Which unit of measurament would you like to use?</label>
+<br>
+    <select asp-for="UnitID" >
+    <option value="4">g</option>
+    <option value="5">kg</option>
+    <option value="6">mg</option>
+    <option value="7">mL</option>
+    <option value="8">L</option>
+    <option value="9">cL</option>
+    <option value="10">dL</option>
+    <option value="11">Cup-240mL</option>
+    <option value="12">un</option>
+</select>
+<br />
+
+
+<label asp-for="Quantity">What is the quantity?</label>
+<input asp-for= "Quantity"  required>
+<br />
+@* <input type="hidden" asp-for="RecipeID" /> *@
+    <input type="hidden" asp-for="Title" />
+<button type="submit" >submit</button>
+</form>
+
+<hr />
+

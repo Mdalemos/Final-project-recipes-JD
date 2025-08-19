@@ -1,0 +1,40 @@
+﻿@page
+@model Final_project_recipes_JD.Pages.RegisterModel
+@{
+    <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <!-- Link para o arquivo CSS externo -->
+    <link rel="stylesheet" href="css/stylesheet.css">
+</head>
+<body>
+    <div class="login-container">
+    <form method="post">
+        <label for="FirstName">First Name:</label>
+        <input type="text" id="FirstName" name="FirstName" required><br>
+
+        <label for="LastName">Last Name:</label>
+        <input type="text" id="LastName" name="LastName" required><br>
+
+        <label for="Email">Email:</label>
+        <input type="email" id="Email" name="Email" required><br>
+
+        <label for="UserLogin">User Login:</label>
+        <input type="text" id="UserLogin" name="UserLogin" required><br>
+
+        <label for="Password">Password:</label>
+        <input type="password" id="Password" name="Password" required><br>
+
+        <label for="IsAdmin">Is Admin:</label>
+        <input type="checkbox" id="IsAdmin" name="IsAdmin"><br>
+
+        <button type="submit" asp-page-handler="Register">Register</button>
+    </form>
+        </div>
+    </body>
+    </html>
+}

@@ -1,0 +1,68 @@
+﻿@page
+@model Final_project_recipes_JD.Pages.sendrecipeModel
+@{
+}
+<head>
+    
+    <link rel="stylesheet" href="~/css/sendrecipe.css" asp-append-version="true" />
+
+</head>
+<body>
+    @if (Model.ShowSuccessMessage)
+    {
+        <div class="alert alert-success">
+           Recipe successfully sent to administrator, pending acceptance to be displayed publicly.
+        </div>
+    }
+
+<h1>Your created recipes:</h1>
+    <h2>authorized/published recipes: </h2>
+    @if (Model.MyAprovedRecipes != null && Model.MyAprovedRecipes.Any())
+{
+    <ul>
+            @foreach (var recipe in Model.MyAprovedRecipes)
+        {
+            <li style="margin-bottom: 20px;">
+                <strong>Title:</strong> @recipe.Title <br />
+                <strong>Preparation Time:</strong> @recipe.PreparationTime.Hours h @recipe.PreparationTime.Minutes min <br />
+                <strong>Category:</strong> @recipe.CategoryID <br />
+                <strong>Difficulty:</strong> @recipe.DifficultyID <br />
+                <strong>Preparation Method:</strong><br />
+                <p>@recipe.PreparationMethod</p>
+                <hr />
+            </li>
+        }
+    </ul>
+}
+    <h3>recipes pending approval by the administrator: </h3>
+    @if (Model.MyNotAprovedRecipes != null && Model.MyNotAprovedRecipes.Any())
+    {
+        <ul>
+            @foreach (var recipe in Model.MyNotAprovedRecipes)
+            {
+                <li style="margin-bottom: 20px;">
+                    <strong>Title:</strong> @recipe.Title <br />
+                    <strong>Preparation Time:</strong> @recipe.PreparationTime.Hours h @recipe.PreparationTime.Minutes min <br />
+                    <strong>Category:</strong> @recipe.CategoryID <br />
+                    <strong>Difficulty:</strong> @recipe.DifficultyID <br />
+                    <strong>Preparation Method:</strong><br />
+                    <p>@recipe.PreparationMethod</p>
+                    <hr />
+                </li>
+            }
+        </ul>
+    }
+else
+{
+    <p>You haven’t submitted any recipes yet.</p>
+}
+</body>
+<footer>
+
+
+    <a asp-page="/Menu"
+       class="btn-back"
+       style="display: inline-block; padding: 8px 16px; background-color: darkred; color: white; text-decoration: none; border-radius: 4px;">
+        Back to menu
+    </a>
+</footer>
